@@ -86,7 +86,7 @@ def run_counterfactual_simulation(
                     value=assumption.value,
                     claim_type="hypothesis",
                     claim_nature="persistent",
-                    provenance_status="verified_span",
+                    provenance_status="resolved",
                     verification_status="hypothetical",
                     extracted_at=now,
                     event_time=now,
@@ -100,7 +100,7 @@ def run_counterfactual_simulation(
                 if c.id == assumption.target_claim_id:
                     c.value = assumption.value
                     c.is_hypothetical = True
-                    c.provenance_status = "verified_span"
+                    c.provenance_status = "resolved"
         else:
             # add_claim or assume_gap_filled
             simulated_claims.append(
@@ -111,7 +111,7 @@ def run_counterfactual_simulation(
                     value=assumption.value,
                     claim_type="hypothesis",
                     claim_nature="persistent",
-                    provenance_status="verified_span",
+                    provenance_status="resolved",
                     verification_status="hypothetical",
                     extracted_at=now,
                     event_time=now,

@@ -270,9 +270,9 @@ def resolve_gap_with_claim(
         subject=gap.subject,
         predicate=gap.predicate,
         value={"text": value_text, "authority": actor.actor_role},
-        claim_type="operator_statement",
+        claim_type="reported",
         claim_nature="persistent",
-        provenance_status="verified_span",
+        provenance_status="resolved",
         verification_status="unverified",
         model_confidence=1.0,
         extraction_model="human_operator_input",
@@ -292,7 +292,7 @@ def resolve_gap_with_claim(
             asset_id=asset.id,
             source_location={"type": "text", "char_start": 0, "char_end": len(value_text)},
             excerpt=value_text[:500],
-            provenance_validation_status="verified_span",
+            provenance_validation_status="resolved",
         )
     )
 

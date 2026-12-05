@@ -26,6 +26,7 @@ class VerificationStatus(str, Enum):
     CORROBORATED = "corroborated"
     CONFLICTED = "conflicted"
     STALE = "stale"
+    SUPERSEDED = "superseded"
     VERIFIED = "verified"
     DISPROVED = "disproved"
 

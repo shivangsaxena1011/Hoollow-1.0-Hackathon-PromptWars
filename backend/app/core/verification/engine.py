@@ -130,7 +130,9 @@ def evaluate_incident(
         a for a in assets
         if a.integrity_status != "valid" or a.processing_status in {"quarantined", "failed"}
     ]
-    unresolved_claims = [c for c in claims if c.provenance_status != "verified_span"]
+    unresolved_claims = [
+        c for c in claims if c.provenance_status not in {"resolved", "verified_span"}
+    ]
     if bad_assets or unresolved_claims:
         for c in unresolved_claims:
             claim_statuses[c.id] = "unverified"

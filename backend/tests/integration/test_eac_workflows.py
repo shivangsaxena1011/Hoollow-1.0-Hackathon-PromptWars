@@ -25,14 +25,31 @@ def test_civic_end_to_end_workflow_with_rbac_simulation_and_qr() -> None:
     incident_id = resp.json()["id"]
 
     try:
-        # 2. Check initial verification is blocked by missing location
-        ver = client.get(f"/api/v1/incidents/{incident_id}/verifications").json()
+        # 2. Check initial verification, evidence, claims, graph, and timeline (all 200)
+        ver_resp = client.get(f"/api/v1/incidents/{incident_id}/verifications")
+        assert ver_resp.status_code == 200
+        ver = ver_resp.json()
         assert ver["gate_status"] == "blocked"
         location_gap = next(g for g in ver["gaps"] if g["field_key"] == "location")
         assert location_gap["resolved"] is False
 
+        ev_resp = client.get(f"/api/v1/incidents/{incident_id}/evidence")
+        assert ev_resp.status_code == 200
+        assert len(ev_resp.json()) == 4
+
+        graph_resp = client.get(f"/api/v1/incidents/{incident_id}/graph")
+        assert graph_resp.status_code == 200
+        assert len(graph_resp.json()["nodes"]) > 0
+
+        timeline_resp = client.get(f"/api/v1/incidents/{incident_id}/timeline")
+        assert timeline_resp.status_code == 200
+        assert len(timeline_resp.json()) == 4
+
         # 3. Run counterfactual simulation & confirm 0 mutations to real claims
-        claims_before = client.get(f"/api/v1/incidents/{incident_id}/claims").json()
+        claims_before_resp = client.get(f"/api/v1/incidents/{incident_id}/claims")
+        assert claims_before_resp.status_code == 200
+        claims_before = claims_before_resp.json()
+        assert len(claims_before) == 4
         sim_resp = client.post(
             "/api/v1/simulations",
             headers=_headers("analyst", "analyst-1"),
@@ -55,7 +72,9 @@ def test_civic_end_to_end_workflow_with_rbac_simulation_and_qr() -> None:
         assert delta["before_gate_status"] == "blocked"
         assert delta["after_gate_status"] == "ready_for_approval"
 
-        claims_after = client.get(f"/api/v1/incidents/{incident_id}/claims").json()
+        claims_after_resp = client.get(f"/api/v1/incidents/{incident_id}/claims")
+        assert claims_after_resp.status_code == 200
+        claims_after = claims_after_resp.json()
         assert len(claims_after) == len(claims_before)
 
         # 4. Resolve the real gap with human evidence

@@ -21,7 +21,7 @@ def _claim(
     value: object,
     *,
     nature: str = "persistent",
-    provenance: str = "verified_span",
+    provenance: str = "resolved",
     event_time: datetime | None = None,
     authority_rank: int = 1,
 ) -> ClaimSnapshot:
