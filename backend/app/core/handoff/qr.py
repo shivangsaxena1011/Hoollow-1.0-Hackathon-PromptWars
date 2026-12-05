@@ -5,6 +5,7 @@ import hashlib
 import hmac
 import json
 import os
+import secrets
 import uuid
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -15,9 +16,7 @@ from sqlalchemy.orm import Session
 from app.models.action_proposal import ActionProposal
 from app.models.qr_token import QRTokenRecord
 
-_DEV_SIGNING_SECRET = os.environ.get(
-    "PROTOCOL_ZERO_QR_SECRET", "protocol-zero-dev-hmac-secret-do-not-use-in-prod"
-)
+_DEV_SIGNING_SECRET = os.environ.get("PROTOCOL_ZERO_QR_SECRET") or secrets.token_urlsafe(32)
 
 
 @dataclass(frozen=True)

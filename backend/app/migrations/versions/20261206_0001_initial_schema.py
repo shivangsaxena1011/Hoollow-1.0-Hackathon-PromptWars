@@ -31,7 +31,9 @@ def upgrade() -> None:
         sa.PrimaryKeyConstraint("id"),
     )
     op.create_index("ix_incidents_domain_id", "incidents", ["domain_id"], unique=False)
-    op.create_index("ix_incidents_domain_status", "incidents", ["domain_id", "status"], unique=False)
+    op.create_index(
+        "ix_incidents_domain_status", "incidents", ["domain_id", "status"], unique=False
+    )
     op.create_index("ix_incidents_created_at", "incidents", ["created_at"], unique=False)
 
     op.create_table(
@@ -59,7 +61,9 @@ def upgrade() -> None:
         sa.PrimaryKeyConstraint("id"),
         sa.UniqueConstraint("storage_key"),
     )
-    op.create_index("ix_evidence_assets_incident_id", "evidence_assets", ["incident_id"], unique=False)
+    op.create_index(
+        "ix_evidence_assets_incident_id", "evidence_assets", ["incident_id"], unique=False
+    )
     op.create_index(
         "ix_evidence_incident_status",
         "evidence_assets",
@@ -92,8 +96,12 @@ def upgrade() -> None:
         sa.PrimaryKeyConstraint("id"),
     )
     op.create_index("ix_claims_incident_id", "claims", ["incident_id"], unique=False)
-    op.create_index("ix_claims_incident_subject", "claims", ["incident_id", "subject"], unique=False)
-    op.create_index("ix_claims_verification_status", "claims", ["verification_status"], unique=False)
+    op.create_index(
+        "ix_claims_incident_subject", "claims", ["incident_id", "subject"], unique=False
+    )
+    op.create_index(
+        "ix_claims_verification_status", "claims", ["verification_status"], unique=False
+    )
 
     op.create_table(
         "claim_sources",
@@ -110,7 +118,9 @@ def upgrade() -> None:
     )
     op.create_index("ix_claim_sources_claim_id", "claim_sources", ["claim_id"], unique=False)
     op.create_index("ix_claim_sources_asset_id", "claim_sources", ["asset_id"], unique=False)
-    op.create_index("ix_claim_sources_claim_asset", "claim_sources", ["claim_id", "asset_id"], unique=False)
+    op.create_index(
+        "ix_claim_sources_claim_asset", "claim_sources", ["claim_id", "asset_id"], unique=False
+    )
 
 
 def downgrade() -> None:

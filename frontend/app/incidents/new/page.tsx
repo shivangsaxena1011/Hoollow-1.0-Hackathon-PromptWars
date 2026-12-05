@@ -82,7 +82,10 @@ export default function NewIncidentPage() {
         </div>
 
         {error && (
-          <div className="rounded border border-rose-800 bg-rose-950/60 px-4 py-3 text-xs text-rose-200">
+          <div
+            role="alert"
+            className="rounded border border-rose-800 bg-rose-950/60 px-4 py-3 text-xs text-rose-200"
+          >
             {error}
           </div>
         )}
@@ -92,10 +95,11 @@ export default function NewIncidentPage() {
           className="space-y-4 rounded-lg border border-slate-800 bg-slate-900/80 p-5"
         >
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label htmlFor="domain-select" className="mb-1.5 block text-xs font-medium text-slate-300">
               Domain Adapter
             </label>
             <select
+              id="domain-select"
               value={domainId}
               onChange={(e) => setDomainId(e.target.value)}
               className="w-full rounded border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-sky-500 focus:outline-none"
@@ -107,10 +111,11 @@ export default function NewIncidentPage() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label htmlFor="incident-title" className="mb-1.5 block text-xs font-medium text-slate-300">
               Incident Title
             </label>
             <input
+              id="incident-title"
               type="text"
               required
               value={title}
@@ -121,10 +126,11 @@ export default function NewIncidentPage() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label htmlFor="incident-description" className="mb-1.5 block text-xs font-medium text-slate-300">
               Operational Summary (Optional)
             </label>
             <textarea
+              id="incident-description"
               rows={2}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
@@ -134,10 +140,11 @@ export default function NewIncidentPage() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label htmlFor="text-evidence" className="mb-1.5 block text-xs font-medium text-slate-300">
               Unstructured Text Evidence (Optional — creates SHA-256 hashed .txt asset)
             </label>
             <textarea
+              id="text-evidence"
               rows={4}
               value={textEvidence}
               onChange={(e) => setTextEvidence(e.target.value)}
@@ -148,10 +155,11 @@ export default function NewIncidentPage() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-300">
+              <label htmlFor="file-upload" className="mb-1.5 block text-xs font-medium text-slate-300">
                 Attach Media / PDFs (Audio, Image, PDF, TXT)
               </label>
               <input
+                id="file-upload"
                 type="file"
                 multiple
                 onChange={(e) => setFiles(e.target.files)}
@@ -159,10 +167,11 @@ export default function NewIncidentPage() {
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-300">
+              <label htmlFor="captured-at" className="mb-1.5 block text-xs font-medium text-slate-300">
                 Source Capture Time (Optional)
               </label>
               <input
+                id="captured-at"
                 type="datetime-local"
                 value={capturedAt}
                 onChange={(e) => setCapturedAt(e.target.value)}

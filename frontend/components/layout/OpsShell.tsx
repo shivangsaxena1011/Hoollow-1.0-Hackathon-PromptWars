@@ -41,6 +41,12 @@ export function OpsShell({
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-sky-600 focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
+      >
+        Skip to main content
+      </a>
       <header className="border-b border-slate-800 bg-slate-900/95">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-3.5">
           <div>
@@ -62,6 +68,7 @@ export function OpsShell({
             <label className="flex items-center gap-2 text-xs text-slate-300">
               <span className="text-slate-400">Role:</span>
               <select
+                aria-label="Simulated operator role"
                 value={actor.actorRole}
                 onChange={(e) => setRole(e.target.value as ActorRole)}
                 className="rounded border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-100 focus:border-sky-500 focus:outline-none"
@@ -83,13 +90,14 @@ export function OpsShell({
             <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               Platform
             </p>
-            <nav className="space-y-1">
+            <nav aria-label="Platform navigation" className="space-y-1">
               {navItems.map((item) => {
                 const active = pathname === item.href;
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
+                    aria-current={active ? "page" : undefined}
                     className={`flex items-center justify-between rounded px-3 py-2 text-xs transition ${
                       active
                         ? "border border-slate-700 bg-slate-800 font-semibold text-white"
@@ -109,13 +117,14 @@ export function OpsShell({
               <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-sky-400">
                 Active Incident
               </p>
-              <nav className="space-y-1">
+              <nav aria-label="Active incident navigation" className="space-y-1">
                 {incidentItems.map((item) => {
                   const active = pathname === item.href;
                   return (
                     <Link
                       key={item.href}
                       href={item.href}
+                      aria-current={active ? "page" : undefined}
                       className={`flex items-center justify-between rounded px-3 py-2 text-xs transition ${
                         active
                           ? "border border-sky-700/60 bg-sky-950/40 font-semibold text-sky-200"
@@ -139,7 +148,9 @@ export function OpsShell({
           </div>
         </aside>
 
-        <main className="space-y-6 lg:col-span-9 xl:col-span-10">{children}</main>
+        <main id="main-content" tabIndex={-1} className="space-y-6 lg:col-span-9 xl:col-span-10 focus:outline-none">
+          {children}
+        </main>
       </div>
     </div>
   );

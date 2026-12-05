@@ -55,11 +55,11 @@ export default function AuditHistoryPage() {
           <table className="w-full text-left text-xs">
             <thead className="border-b border-slate-800 bg-slate-950/60 text-[11px] uppercase text-slate-400">
               <tr>
-                <th className="px-4 py-2.5">Timestamp</th>
-                <th className="px-4 py-2.5">Event Type</th>
-                <th className="px-4 py-2.5">Actor</th>
-                <th className="px-4 py-2.5">Payload (Redacted)</th>
-                <th className="px-4 py-2.5">Event Hash</th>
+                <th scope="col" className="px-4 py-2.5">Timestamp</th>
+                <th scope="col" className="px-4 py-2.5">Event Type</th>
+                <th scope="col" className="px-4 py-2.5">Actor</th>
+                <th scope="col" className="px-4 py-2.5">Payload (Redacted)</th>
+                <th scope="col" className="px-4 py-2.5">Event Hash</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800">

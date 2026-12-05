@@ -45,7 +45,9 @@ class EvidenceAsset(TimestampMixin, Base):
         nullable=False,
     )
     integrity_status: Mapped[str] = mapped_column(String(32), nullable=False, default="valid")
-    scan_status: Mapped[str] = mapped_column(String(32), nullable=False, default="skipped_local_dev")
+    scan_status: Mapped[str] = mapped_column(
+        String(32), nullable=False, default="skipped_local_dev"
+    )
     processing_status: Mapped[str] = mapped_column(String(32), nullable=False, default="uploaded")
     extracted_text_cache: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
     media_duration_sec: Mapped[float | None] = mapped_column(Float, nullable=True)

@@ -88,4 +88,6 @@ def extract_asset_metadata(
             raise UploadValidationError("Text file exceeds character safety limit")
         return ExtractedAssetMetadata(extracted_text_cache={"text": text})
 
-    raise UploadValidationError(f"Unsupported MIME type for metadata extraction: {detected_mime_type}")
+    raise UploadValidationError(
+        f"Unsupported MIME type for metadata extraction: {detected_mime_type}"
+    )

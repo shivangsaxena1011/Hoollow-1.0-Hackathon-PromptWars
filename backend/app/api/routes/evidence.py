@@ -40,5 +40,7 @@ async def upload_evidence(
 def get_evidence(evidence_id: UUID, db: Session = Depends(get_db)) -> EvidenceAsset:
     asset = db.get(EvidenceAsset, evidence_id)
     if asset is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Evidence asset not found")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Evidence asset not found"
+        )
     return asset

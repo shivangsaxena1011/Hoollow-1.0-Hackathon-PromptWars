@@ -1,7 +1,8 @@
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.base import RequestResponseEndpoint
 
 from app.adapters import get_adapter_registry
 from app.api.router import api_router
@@ -19,8 +20,10 @@ def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(
         title=settings.app_name,
-        version="0.1.0",
-        description="Universal Intent-to-Action Intelligence Platform (EAC Day 1)",
+        version="1.0.0",
+        description=(
+            "Universal Intent-to-Action Intelligence Platform — Evidence-to-Action Compiler"
+        ),
         lifespan=lifespan,
     )
     app.add_middleware(
@@ -28,8 +31,19 @@ def create_app() -> FastAPI:
         allow_origins=settings.cors_origins_list,
         allow_credentials=True,
         allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-        allow_headers=["*"],
+        allow_headers=["Content-Type", "X-Actor-Id", "X-Actor-Role", "Authorization"],
     )
+
+    @app.middleware("http")
+    async def add_security_headers(
+        request: Request,
+        call_next: RequestResponseEndpoint,
+    ) -> Response:
+        response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        return response
     app.include_router(api_router)
     return app
 

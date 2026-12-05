@@ -243,17 +243,28 @@ export default function IncidentWorkspacePage() {
           </div>
 
           {busy && (
-            <div className="rounded border border-sky-800 bg-sky-950/50 px-4 py-2 text-xs text-sky-200">
+            <div
+              role="status"
+              aria-live="polite"
+              className="rounded border border-sky-800 bg-sky-950/50 px-4 py-2 text-xs text-sky-200"
+            >
               {busy}...
             </div>
           )}
           {notice && (
-            <div className="rounded border border-emerald-800 bg-emerald-950/40 px-4 py-2 text-xs text-emerald-200">
+            <div
+              role="status"
+              aria-live="polite"
+              className="rounded border border-emerald-800 bg-emerald-950/40 px-4 py-2 text-xs text-emerald-200"
+            >
               {notice}
             </div>
           )}
           {error && (
-            <div className="rounded border border-rose-800 bg-rose-950/60 px-4 py-2 text-xs text-rose-200">
+            <div
+              role="alert"
+              className="rounded border border-rose-800 bg-rose-950/60 px-4 py-2 text-xs text-rose-200"
+            >
               {error}
             </div>
           )}
@@ -464,6 +475,7 @@ export default function IncidentWorkspacePage() {
                             <div className="mt-2 flex gap-2">
                               <input
                                 type="text"
+                                aria-label={`Provide ${g.field_key}`}
                                 value={gapAnswers[g.id] || ""}
                                 onChange={(e) =>
                                   setGapAnswers((prev) => ({ ...prev, [g.id]: e.target.value }))
@@ -548,6 +560,7 @@ export default function IncidentWorkspacePage() {
                       <div className="mt-2.5 space-y-2 border-t border-slate-800 pt-2.5">
                         <input
                           type="text"
+                          aria-label={`Human decision rationale for ${act.title}`}
                           value={rationales[act.id] || ""}
                           onChange={(e) =>
                             setRationales((prev) => ({ ...prev, [act.id]: e.target.value }))
@@ -613,14 +626,23 @@ export default function IncidentWorkspacePage() {
       )}
 
       {qrModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="qr-modal-title"
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setQrModal(null);
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+        >
           <div className="w-full max-w-md space-y-4 rounded-lg border border-slate-700 bg-slate-900 p-5">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-slate-100">
+              <h3 id="qr-modal-title" className="text-sm font-semibold text-slate-100">
                 Signed QR Handoff Packet
               </h3>
               <button
                 type="button"
+                aria-label="Close QR handoff dialog"
                 onClick={() => setQrModal(null)}
                 className="text-xs text-slate-400 hover:text-white"
               >

@@ -164,7 +164,11 @@ def extract_from_evidence_bytes(
             else data.decode("utf-8")
         )
         contents = [wrap_untrusted_text_evidence(asset_id, domain_id, text_body)]
-    elif mime_type == "application/pdf" and extracted_text_cache and "pages" in extracted_text_cache:
+    elif (
+        mime_type == "application/pdf"
+        and extracted_text_cache
+        and "pages" in extracted_text_cache
+    ):
         pages_preview = "\n\n".join(
             f"[PAGE {p}]\n{txt}" for p, txt in extracted_text_cache["pages"].items()
         )
