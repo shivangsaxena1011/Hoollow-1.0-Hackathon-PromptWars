@@ -254,7 +254,10 @@ export function getApiBaseUrl(): string {
   if (raw.startsWith("http://") || raw.startsWith("https://")) {
     return raw.replace(/\/+$/, "");
   }
-  return `https://${raw.replace(/\/+$/, "")}/api/v1`;
+  const host = raw.replace(/\/+$/, "");
+  const normalizedHost =
+    !host.includes(".") && !host.startsWith("localhost") ? `${host}.onrender.com` : host;
+  return `https://${normalizedHost}/api/v1`;
 }
 
 export async function fetchBackendHealth(): Promise<{

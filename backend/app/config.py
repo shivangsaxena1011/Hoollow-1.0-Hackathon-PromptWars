@@ -63,7 +63,15 @@ class Settings(BaseSettings):
             origin = raw.strip().rstrip("/")
             if not origin:
                 continue
-            origins.append(origin if origin.startswith("http") else f"https://{origin}")
+            if origin.startswith("http"):
+                origins.append(origin)
+            else:
+                host = (
+                    origin
+                    if "." in origin or origin.startswith("localhost")
+                    else f"{origin}.onrender.com"
+                )
+                origins.append(f"https://{host}")
         return origins
 
     @property

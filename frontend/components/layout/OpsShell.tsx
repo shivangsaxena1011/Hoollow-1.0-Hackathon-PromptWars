@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React from "react";
@@ -49,14 +50,24 @@ export function OpsShell({
       </a>
       <header className="border-b border-slate-800 bg-slate-900/95">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-3.5">
-          <div>
-            <Link href="/" className="text-lg font-bold tracking-wider text-slate-100 hover:text-white">
-              PROTOCOL ZERO
-            </Link>
-            <p className="text-xs text-slate-400">
-              Human Intent. Verified Action. — Evidence-to-Action Compiler
-            </p>
-          </div>
+          <Link href="/" className="group flex items-center gap-3">
+            <Image
+              src="/logo.svg"
+              alt="PROTOCOL ZERO logo"
+              width={36}
+              height={36}
+              priority
+              className="h-9 w-9 shrink-0 rounded-lg transition-transform group-hover:scale-105"
+            />
+            <div>
+              <span className="block text-lg font-bold tracking-wider text-slate-100 group-hover:text-white">
+                PROTOCOL ZERO
+              </span>
+              <p className="text-xs text-slate-400">
+                Human Intent. Verified Action. — Evidence-to-Action Compiler
+              </p>
+            </div>
+          </Link>
 
           <div className="flex flex-wrap items-center gap-3">
             <span
