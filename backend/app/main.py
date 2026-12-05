@@ -11,12 +11,13 @@ from app.config import get_settings
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Initialize and validate Domain Adapter Registry on startup
+    """Initialize and validate the Domain Adapter Registry on startup."""
     get_adapter_registry()
     yield
 
 
 def create_app() -> FastAPI:
+    """Create and configure the FastAPI application instance."""
     settings = get_settings()
     app = FastAPI(
         title=settings.app_name,
@@ -43,6 +44,9 @@ def create_app() -> FastAPI:
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+        if settings.app_env == "production":
+            response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
         return response
     app.include_router(api_router)
     return app

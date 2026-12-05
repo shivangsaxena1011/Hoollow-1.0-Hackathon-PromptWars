@@ -91,7 +91,7 @@ export default function EvidenceGraphPage() {
     <OpsShell incidentId={incidentId}>
       <div className="space-y-4">
         <div>
-          <h2 className="text-xl font-semibold text-slate-100">Evidence & Provenance Graph</h2>
+          <h1 className="text-xl font-semibold text-slate-100">Evidence & Provenance Graph</h1>
           <p className="text-xs text-slate-400">
             Interactive lineage from Raw Evidence Assets to Claims, Deterministic Rules, and Action
             Proposals.

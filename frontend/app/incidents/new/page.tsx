@@ -74,7 +74,7 @@ export default function NewIncidentPage() {
     <OpsShell>
       <div className="max-w-2xl space-y-5">
         <div>
-          <h2 className="text-xl font-semibold text-slate-100">New Incident Intake</h2>
+          <h1 className="text-xl font-semibold text-slate-100">New Incident Intake</h1>
           <p className="text-xs text-slate-400">
             Submit unstructured field reports (text, voice audio, images, or PDFs) into the
             Evidence-to-Action Compiler.

@@ -6,6 +6,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
+    """Application configuration loaded from environment variables and `.env`."""
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
@@ -22,6 +24,7 @@ class Settings(BaseSettings):
     @field_validator("database_url", mode="before")
     @classmethod
     def normalize_database_url(cls, value: str) -> str:
+        """Normalize `postgres://` and `postgresql://` DSNs to psycopg3 format."""
         if isinstance(value, str):
             if value.startswith("postgres://"):
                 return "postgresql+psycopg://" + value[len("postgres://") :]
@@ -58,6 +61,7 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins_list(self) -> list[str]:
+        """Parse comma-separated CORS origins and normalize Render host slugs."""
         origins: list[str] = []
         for raw in self.cors_origins.split(","):
             origin = raw.strip().rstrip("/")
@@ -81,4 +85,5 @@ class Settings(BaseSettings):
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
+    """Return cached application settings singleton."""
     return Settings()

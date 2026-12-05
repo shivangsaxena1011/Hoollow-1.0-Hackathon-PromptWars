@@ -25,7 +25,7 @@ export default function AuditHistoryPage() {
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-xl font-semibold text-slate-100">Hash-Chained Audit History</h2>
+            <h1 className="text-xl font-semibold text-slate-100">Hash-Chained Audit History</h1>
             <p className="text-xs text-slate-400">
               Append-only SHA-256 canonical event chain with automatic PII/secret redaction.
             </p>

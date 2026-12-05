@@ -39,7 +39,7 @@ export default function HandoffRedeemPage() {
     <OpsShell>
       <div className="max-w-2xl space-y-5">
         <div>
-          <h2 className="text-xl font-semibold text-slate-100">QR Handoff Verification</h2>
+          <h1 className="text-xl font-semibold text-slate-100">QR Handoff Verification</h1>
           <p className="text-xs text-slate-400">
             Redeem an HMAC-SHA256 signed one-time handoff token as an authorized{" "}
             <span className="font-mono text-slate-200">responder</span> or{" "}

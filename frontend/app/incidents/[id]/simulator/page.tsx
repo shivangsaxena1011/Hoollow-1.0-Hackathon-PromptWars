@@ -87,7 +87,8 @@ export default function ScenarioSimulatorPage() {
     <OpsShell incidentId={incidentId}>
       <div className="space-y-5">
         <div className="rounded-lg border border-amber-800/60 bg-amber-950/30 p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-amber-300">
+          <h1 className="text-lg font-semibold text-slate-100">Counterfactual Crisis Simulator</h1>
+          <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-amber-300">
             ISOLATED COUNTERFACTUAL SNAPSHOT
           </p>
           <p className="mt-1 text-xs text-slate-300">

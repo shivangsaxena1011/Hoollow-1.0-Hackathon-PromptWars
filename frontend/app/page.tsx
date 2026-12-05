@@ -62,7 +62,7 @@ export default function OverviewPage() {
     <OpsShell>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-semibold text-slate-100">Operations Overview</h2>
+          <h1 className="text-xl font-semibold text-slate-100">Operations Overview</h1>
           <p className="text-xs text-slate-400">
             Real-time database state across Civic, Disaster, and Healthcare evidence pipelines.
           </p>
