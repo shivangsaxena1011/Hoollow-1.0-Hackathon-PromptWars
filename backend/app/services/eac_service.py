@@ -206,6 +206,26 @@ def verify_incident(
             )
         )
 
+    # Refresh pending (non-decided) ActionProposals so resolving gaps unblocks them
+    pending_actions = db.execute(
+        select(ActionProposal).where(
+            ActionProposal.incident_id == incident.id,
+            ActionProposal.gate_status.in_(["blocked", "ready_for_approval"]),
+        )
+    ).scalars().all()
+    if pending_actions:
+        ver_dicts = [
+            {"rule_id": v.rule_id, "status": v.status, "explanation": v.explanation}
+            for v in ver_rows
+        ]
+        refreshed_payload = adapter.validate_output(
+            adapter.compile_payload(list(db_claims), ver_dicts)
+        )
+        for act in pending_actions:
+            act.gate_status = result.gate_status
+            act.blocking_reasons = result.blocking_reasons
+            act.payload = refreshed_payload
+
     append_audit_event(
         db,
         incident_id=incident.id,
@@ -397,6 +417,11 @@ def decide_action(
                     f"Role '{actor.actor_role}' cannot decide this action. "
                     f"Required roles: {sorted(allowed_roles)}"
                 ),
+            )
+        if action.gate_status in {"approved", "rejected", "acknowledged"}:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail=f"Action is already '{action.gate_status}' and cannot be re-decided.",
             )
         if decision == "approved" and action.gate_status == "blocked":
             raise HTTPException(

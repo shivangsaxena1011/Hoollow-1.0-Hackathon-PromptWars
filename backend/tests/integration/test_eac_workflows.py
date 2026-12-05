@@ -77,7 +77,7 @@ def test_civic_end_to_end_workflow_with_rbac_simulation_and_qr() -> None:
         claims_after = claims_after_resp.json()
         assert len(claims_after) == len(claims_before)
 
-        # 4. Resolve the real gap with human evidence
+        # 4. Resolve the real gap with human evidence (also unblocks existing ActionProposal)
         res_gap = client.post(
             f"/api/v1/incidents/{incident_id}/gaps/{location_gap['id']}/resolve",
             headers=_headers("analyst", "analyst-1"),
@@ -85,6 +85,10 @@ def test_civic_end_to_end_workflow_with_rbac_simulation_and_qr() -> None:
         )
         assert res_gap.status_code == 200
         assert res_gap.json()["gate_status"] == "ready_for_approval"
+
+        existing_actions = client.get(f"/api/v1/incidents/{incident_id}/actions").json()
+        assert existing_actions[0]["gate_status"] == "ready_for_approval"
+        assert existing_actions[0]["payload"]["location"] == "Sector 4 Main Road, Ward 12"
 
         # 5. Compile action proposal -> ready_for_approval
         comp = client.post(
@@ -120,6 +124,14 @@ def test_civic_end_to_end_workflow_with_rbac_simulation_and_qr() -> None:
         )
         assert ack.status_code == 200
         assert ack.json()["gate_status"] == "acknowledged"
+
+        # Re-deciding an already-acknowledged action must return 409 Conflict
+        redecide = client.post(
+            f"/api/v1/actions/{action_id}/approve",
+            headers=_headers("responder", "responder-1"),
+            json={"decision": "rejected", "rationale": "Cannot reject after ack"},
+        )
+        assert redecide.status_code == 409
 
         # 8. Issue QR token, reject citizen redemption, allow responder once, reject replay
         qr_issue = client.post(

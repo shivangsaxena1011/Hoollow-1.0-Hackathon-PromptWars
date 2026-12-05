@@ -32,9 +32,17 @@ export default function EvidenceGraphPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    let active = true;
     apiRequest<EvidenceGraph>(`/incidents/${incidentId}/graph`, {}, actor)
-      .then(setGraph)
-      .catch((err) => setError(err instanceof Error ? err.message : "Failed to load graph"));
+      .then((data) => {
+        if (active) setGraph(data);
+      })
+      .catch((err) => {
+        if (active) setError(err instanceof Error ? err.message : "Failed to load graph");
+      });
+    return () => {
+      active = false;
+    };
   }, [incidentId, actor]);
 
   const { nodes, edges } = useMemo(() => {
