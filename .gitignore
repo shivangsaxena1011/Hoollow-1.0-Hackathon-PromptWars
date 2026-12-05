@@ -1,0 +1,30 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/tsconfig.tsbuildinfo
+
+# Uploaded & runtime storage
+storage/quarantine/*
+!storage/quarantine/.gitkeep
+storage/validated/*
+!storage/validated/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db

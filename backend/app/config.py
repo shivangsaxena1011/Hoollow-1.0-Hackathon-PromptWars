@@ -1,0 +1,59 @@
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    app_env: str = "development"
+    app_name: str = "PROTOCOL ZERO"
+
+    database_url: str = (
+        "postgresql+psycopg://protocol_zero:protocol_zero_dev_password@db:5432/protocol_zero"
+    )
+
+    gemini_api_key: str = ""
+    gemini_primary_model: str = "models/gemini-4-hydrogen"
+    gemini_fallback_model: str = "models/gemini-3.8-flash"
+
+    storage_root: Path = Path("/app/storage")
+    max_file_size_mb: int = 25
+    max_incident_size_mb: int = 100
+    max_pdf_pages: int = 50
+
+    cors_origins: str = "http://localhost:3000"
+
+    @property
+    def max_file_size_bytes(self) -> int:
+        return self.max_file_size_mb * 1024 * 1024
+
+    @property
+    def max_incident_size_bytes(self) -> int:
+        return self.max_incident_size_mb * 1024 * 1024
+
+    @property
+    def quarantine_dir(self) -> Path:
+        return self.storage_root / "quarantine"
+
+    @property
+    def validated_dir(self) -> Path:
+        return self.storage_root / "validated"
+
+    @property
+    def cors_origins_list(self) -> list[str]:
+        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+    @property
+    def gemini_configured(self) -> bool:
+        return bool(self.gemini_api_key.strip())
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    return Settings()
