@@ -11,9 +11,10 @@
 
 ## Hackathon Context
 
-Built solo for **PromptWars x Hoollow 1.0** (hosted on Hack2skill — *Virtual, Nov 21 – Dec 14, 2026*), a high-energy AI engineering hackathon challenging builders to turn real-world societal problems into working, verified systems under tight time constraints.
+Built solo for the **PromptWars 2026** AI innovation hackathons on Hack2skill, turning real-world societal challenges into working, verified AI systems under tight submission timelines:
 
-- **Track:** Societal Benefit — Universal bridge between human intent and complex systems
+- **PromptWars x Hoollow 1.0** (*Virtual · Nov 21 – Dec 14, 2026*) — Societal Benefit Track: universal bridge between messy human intent and complex institutional systems.
+- **PromptWars x UDTech India 2026** (*Virtual · Dec 5 – Dec 6, 2026 · Open Innovation*) — Generative AI & prompt engineering challenge focused on creative, original real-world problem solving (*Think. Prompt. Build. Innovate.*).
 - **Builder:** Shivang Saxena (`shivangsaxena1011`)
 
 ---
