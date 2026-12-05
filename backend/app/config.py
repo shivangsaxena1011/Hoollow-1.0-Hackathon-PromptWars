@@ -58,7 +58,13 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins_list(self) -> list[str]:
-        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+        origins: list[str] = []
+        for raw in self.cors_origins.split(","):
+            origin = raw.strip().rstrip("/")
+            if not origin:
+                continue
+            origins.append(origin if origin.startswith("http") else f"https://{origin}")
+        return origins
 
     @property
     def gemini_configured(self) -> bool:

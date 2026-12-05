@@ -25,7 +25,10 @@ services:
       - key: GEMINI_API_KEY
         sync: false
       - key: CORS_ORIGINS
-        sync: false
+        fromService:
+          type: web
+          name: protocol-zero-frontend
+          property: host
 
   - type: web
     name: protocol-zero-frontend
@@ -36,4 +39,7 @@ services:
     startCommand: npm run start
     envVars:
       - key: NEXT_PUBLIC_API_BASE_URL
-        sync: false
+        fromService:
+          type: web
+          name: protocol-zero-backend
+          property: host
